@@ -22,6 +22,9 @@ def main():
     os.close(fd)
     try:
         shutil.copyfile(SOURCE, tmp)
+        # the grader reads /output as another user: a file left at mode 0600
+        # (what mkstemp makes) is unreadable and fails run_completes
+        os.chmod(tmp, 0o644)
         os.replace(tmp, os.path.join(OUT_DIR, "entry.png"))
     finally:
         if os.path.exists(tmp):
